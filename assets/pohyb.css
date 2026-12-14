@@ -1,0 +1,105 @@
+/* JCA • úvod, pohyb stránky a interakce se seznamem služeb */
+:root{--landing:cubic-bezier(.22,1,.36,1);--nav-height:84px;--progress:0}
+html{scroll-padding-top:calc(var(--nav-height) + 10px)}
+.hero h1 .line,.hero h1 .line span{display:block}
+.hero h1 .line{clip-path:inset(-.12em -.12em -.24em -.1em)}
+.hero h1 .line span{transform-origin:0 100%}
+.heroInner{position:relative}
+.hero .intro,.hero .heroFoot,.servicephoto img,.bio img{animation:none}
+.servicephoto{top:calc(var(--nav-height) + 26px);max-height:min(78svh,calc(100svh - var(--nav-height) - 48px));width:100%;isolation:isolate;overflow:hidden;border-radius:var(--round);background:#d4d8d8}
+.servicephoto .lens{position:absolute;inset:0;overflow:hidden}
+.servicephoto img{position:absolute;inset:0;border-radius:0}
+.preview-caption{position:absolute;left:8%;bottom:7.5%;display:flex;align-items:center;gap:14px;color:#fff;text-shadow:0 1px 5px #111a;letter-spacing:-.03em;font-weight:550;line-height:1.2;font-size:clamp(17px,1.65vw,29px);max-width:85%}
+.preview-caption:not(:empty):before{content:"";width:13px;height:13px;border:3px solid white;border-right-color:transparent;border-radius:50%;flex:none}
+.servicephoto:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#001126c9,transparent 46%);opacity:0}
+.servicephoto.has-preview:after{opacity:1}.preview-caption{z-index:1}
+.service.previewing:not([open]) summary{color:var(--ink)}
+.service.previewing summary svg:first-of-type,.service[open] summary svg:first-of-type{color:var(--blue)}
+.service summary>span:not(.no){min-width:0}
+.service, .question{position:relative;border-bottom:0}
+.service:after,.question:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--hair);transform-origin:left}
+.home header{position:fixed;z-index:8}
+.home header.compact{background:#f5f4eef5;color:var(--ink);box-shadow:0 1px 0 #231f201f}
+.home header.compact .top{padding-block:10px}
+.home header.compact .brand img{width:78px}
+.home header.compact .brand{background:url(jca-group.svg) center/contain no-repeat}
+.home header.compact .brand img{opacity:0}
+.home header.compact:after{content:"";display:block;background:var(--blue);height:3px;position:absolute;bottom:-2px;inset-inline:0;transform-origin:left;transform:scaleX(var(--progress))}
+nav a:not(.request){position:relative}
+nav a:not(.request):before{content:"";position:absolute;left:18%;right:18%;bottom:5px;height:2px;background:#90cdfd;transform:scaleX(0);transform-origin:left}
+nav a[aria-current=location]:before{transform:scaleX(1)}
+nav a[aria-current=location]{color:#e0f1ff}
+#obsah{scroll-margin-top:var(--nav-height)}
+@media(max-width:900px){
+ :root{--nav-height:72px}
+ .home header.compact .top{padding-block:11px}
+ .home header.compact .brand img{width:70px}
+ nav a:not(.request):before{left:16px;right:auto;width:42px}
+}
+@media(max-width:760px){
+ .servicephoto{top:auto;max-height:none;pointer-events:none}
+ .home header.compact .brand img{width:64px}
+ .home header.compact .top{padding-block:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes heroPhoto{from{transform:scale(1.075)}to{transform:scale(1)}}
+ @keyframes heroLine{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
+ @keyframes heroMask{from{clip-path:inset(5% 3.2% round 8vw)}to{clip-path:inset(0 round 0)}}
+ @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+ @keyframes photoReveal{from{clip-path:inset(14% 0 0 0 round 80px);opacity:0;transform:translateY(24px)}to{clip-path:inset(0 round var(--round));opacity:1;transform:none}}
+ @keyframes revealRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes drawC{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes imageIn{from{opacity:0;transform:scale(1.055)}to{opacity:1;transform:scale(1)}}
+ @keyframes markIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+ @keyframes edge{from{opacity:0;transform:translateY(-13px)}to{opacity:1;transform:none}}
+ .home:not(.jump) .hero{animation:heroMask 1.24s var(--landing) backwards}
+ .home:not(.jump) .hero>img{animation:heroPhoto 2.45s var(--landing) backwards;transform-origin:66% 40%}
+ .home:not(.jump) .intro .tag{animation:rise .74s var(--landing) .14s backwards}
+ .home:not(.jump) .intro .line span{animation:heroLine .97s var(--landing) .19s backwards}
+ .home:not(.jump) .intro .line:nth-child(2) span{animation-delay:.33s}
+ .home:not(.jump) .heroFoot>*{animation:rise .82s var(--landing) .5s backwards}
+ .home:not(.jump) .heroFoot p{animation-delay:.61s}
+ .home:not(.jump) header:not(.past) .top{animation:edge .75s var(--landing) .18s backwards}
+ .home header{transition:background-color .27s,color .27s,box-shadow .3s}
+ .home header .top{transition:padding .44s var(--landing)}
+ .home .brand img{transition:width .44s var(--landing)}
+ nav a:not(.request):before{transition:transform .35s var(--landing)}
+ .inner .detailphoto img{animation:photoReveal .96s var(--landing) backwards}
+ .inner .detail>div:first-child,.privacy h1{animation:rise .82s var(--landing) backwards}
+ .inner .back{animation:markIn .5s var(--landing) backwards}
+ .show-in{animation:rise .78s var(--landing) var(--wait,0ms) backwards}
+ .service.show-in,.question.show-in,.includes li.show-in{animation-name:markIn;animation-duration:.64s}
+ .service.show-in:after,.question.show-in:after{animation:revealRule .85s var(--landing) var(--wait,0ms) backwards}
+ .servicephoto.show-in,.bio img.show-in{animation-name:photoReveal;animation-duration:1.06s}
+ .story .arc.show-in{animation:none}
+ .story .arc.show-in path{stroke-dasharray:1;animation:drawC 1.35s var(--landing) .1s backwards}
+ .servicephoto .lens .entering{animation:imageIn .56s var(--landing) both}
+ .preview-caption.entering{animation:markIn .4s var(--landing) backwards}
+ .servicephoto:after{transition:opacity .32s ease}
+ .service summary>span:not(.no){transition:transform .32s var(--landing)}
+ .service .explain,.question p{transform-origin:top}
+ .service[open] .explain,.question[open] p{animation:markIn .4s var(--landing) backwards}
+ .pill i,.pill,.textLink,.next svg{transition:transform .34s var(--landing),color .22s,background-color .22s}
+ .pill:hover i{transform:scale(.94)}
+ .pill:active{transform:scale(.975)}
+ .next:hover svg{transform:translate(3px,-3px)}
+ .jump .hero,.jump .hero *{animation:none}
+ @media(hover:hover) and (min-width:901px){
+  .service summary:hover>span:not(.no){transform:translateX(7px)}
+  .service summary:hover>svg:first-of-type path{stroke-dasharray:220;animation:inkIcon .64s var(--landing)}
+  @keyframes inkIcon{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+ }
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  .service,.question{interpolate-size:allow-keywords}
+  :is(.service,.question)::details-content{block-size:0;overflow:clip;transition:block-size .38s var(--landing),content-visibility .38s allow-discrete}
+  :is(.service,.question)[open]::details-content{block-size:auto}
+ }
+ @media (min-width:761px){
+  .hero>img{translate:0 var(--drift,0px)}
+  .heroInner{translate:0 var(--copy-drift,0px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .preview-caption.entering{animation:soft .13s ease-out}
+}
+@media print{.servicephoto{display:none}.hero h1 .line{clip-path:none}.home header{display:none}}
