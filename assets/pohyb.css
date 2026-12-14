@@ -1,6 +1,6 @@
 /* JCA • úvod, pohyb stránky a interakce se seznamem služeb */
-:root{--landing:cubic-bezier(.22,1,.36,1);--nav-height:84px;--progress:0}
-html{scroll-padding-top:calc(var(--nav-height) + 10px)}
+:root{--landing:cubic-bezier(.22,1,.36,1);--nav-height:78px;--progress:0}
+html{scroll-padding-top:var(--nav-height)}
 .hero h1 .line,.hero h1 .line span{display:block}
 .hero h1 .line{clip-path:inset(-.12em -.12em -.24em -.1em)}
 .hero h1 .line span{transform-origin:0 100%}
@@ -31,13 +31,14 @@ nav a[aria-current=location]:before{transform:scaleX(1)}
 nav a[aria-current=location]{color:#e0f1ff}
 #obsah{scroll-margin-top:var(--nav-height)}
 @media(max-width:900px){
- :root{--nav-height:72px}
+ :root{--nav-height:68px}
  .home header.compact .top{padding-block:11px}
  .home header.compact .brand img{width:70px}
  nav a:not(.request):before{left:16px;right:auto;width:42px}
 }
 @media(max-width:760px){
- .servicephoto{top:auto;max-height:none;pointer-events:none}
+ :root{--nav-height:64px}
+ .servicephoto{position:relative;top:auto;max-height:none;pointer-events:none}
  .home header.compact .brand img{width:64px}
  .home header.compact .top{padding-block:9px}
 }
