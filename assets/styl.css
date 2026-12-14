@@ -25,7 +25,7 @@ nav,.menu{margin-left:auto;gap:2px;background:#1a1b1edb;color:#fff;padding:6px;b
 nav a,.menu{padding:0 clamp(16px,1.52vw,30px);line-height:46px;border-radius:48px;transition:background .2s,color .2s;white-space:nowrap}nav a:hover,.menu:hover{background:#454649}
 .request{background:var(--paper);color:var(--ink);gap:20px;margin-left:10px}.request svg,.menu svg{width:19px;height:19px}.request:hover{color:white;background:var(--blue)}.menu{display:none}
 .hero{min-height:max(630px,100vh);min-height:max(630px,100svh);display:flex;align-items:flex-end;position:relative;isolation:isolate;background:#101e2b;color:white;overflow:hidden}
-.hero:after,.hero>img{content:"";position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero:after{content:""}.hero:after,.hero>img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero>img{object-position:44% center;z-index:-2}.realitni .hero>img{object-position:53% center}
 .hero:after{background:linear-gradient(180deg,#07152561,transparent 25%,#07111d08 38%,#07142262 56%,#040c17b8 87%,#050e19da),linear-gradient(90deg,#02122352,transparent 70%)}
 .heroInner{padding-block:180px clamp(36px,5.45svh,78px)}
